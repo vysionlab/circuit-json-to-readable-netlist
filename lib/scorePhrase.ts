@@ -35,7 +35,13 @@ const wordQualityScoreEntries = Object.entries(wordQualityScore).sort(
   (a, b) => b[1] - a[1],
 )
 
+const clockSignalPattern =
+  /(^|[_-])(XTAL\d*|XIN\d*|XOUT\d*|XI\d*|XO\d*|OSC(IN|OUT)?\d*|CLK(IN|OUT)?\d*|MCLK\d*|REFCLK\d*)($|[_-])/i
+
 export const scorePhrase = (phrase: string) => {
+  if (clockSignalPattern.test(phrase)) {
+    return 1.2
+  }
   if (phrase.match(/\d+/)) {
     return 0.5
   }
